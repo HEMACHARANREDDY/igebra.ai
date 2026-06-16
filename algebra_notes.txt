@@ -1,0 +1,45 @@
+Algebra Study Guide: Solving Quadratic and Linear Equations
+===========================================================
+
+Introduction to Algebra
+Algebra is a branch of mathematics dealing with symbols and the rules for manipulating those symbols. In formulas, these symbols (today written as Latin and Greek letters) represent quantities without fixed values, known as variables.
+
+Linear Equations
+A linear equation is an equation between two variables that gives a straight line when plotted on a graph. The standard form of a linear equation in one variable is:
+ax + b = 0
+where a and b are real numbers, and a is not equal to zero. 
+To solve for x, we isolate the variable:
+x = -b / a
+
+Example of Linear Equation:
+Solve: 3x + 12 = 0
+Subtract 12 from both sides: 3x = -12
+Divide by 3: x = -4
+
+Quadratic Equations
+A quadratic equation is a second-degree polynomial equation in a single variable x, with a non-zero coefficient for x^2. The standard form of a quadratic equation is:
+ax^2 + bx + c = 0
+where a, b, and c are constants, and a is not equal to zero.
+
+Solving Quadratic Equations using the Quadratic Formula:
+The solutions (or roots) to a quadratic equation can be calculated using the quadratic formula:
+x = (-b ± sqrt(b^2 - 4ac)) / (2a)
+
+The term (b^2 - 4ac) under the square root is called the discriminant. It determines the nature of the roots:
+1. If the discriminant is positive, there are two distinct real roots.
+2. If the discriminant is zero, there is exactly one real root (a repeated root).
+3. If the discriminant is negative, there are two complex roots.
+
+Example of Quadratic Equation:
+Solve: x^2 - 5x + 6 = 0
+Here, a = 1, b = -5, c = 6.
+Discriminant = (-5)^2 - 4(1)(6) = 25 - 24 = 1.
+Using the quadratic formula:
+x = (-(-5) ± sqrt(1)) / (2*1)
+x = (5 ± 1) / 2
+The two roots are:
+x1 = (5 + 1) / 2 = 3
+x2 = (5 - 1) / 2 = 2
+Therefore, the roots of x^2 - 5x + 6 = 0 are x = 2 and x = 3.
+
+End of Study Guide.

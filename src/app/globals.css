@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+/* Class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ──────────────────────────────────────────────────────────────
+   LearnSphere AI — Design System
+   Brand: calm, focused, academic. Indigo/violet primary with a
+   fresh emerald accent. Generous radii, soft shadows.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #f1f3fb;
+  --foreground: #11131c;
+  --muted: #5b6172;
+  --muted-foreground: #7b8194;
+  --border: #e6e8f0;
+  --input: #eceef6;
+
+  --primary: #5b54e6;
+  --primary-hover: #4a43d4;
+  --primary-foreground: #ffffff;
+  --primary-soft: #ecebfd;
+
+  --accent: #10b981;
+  --accent-soft: #d6f7ea;
+
+  --amber: #f59e0b;
+  --amber-soft: #fdeecb;
+  --rose: #f43f5e;
+  --rose-soft: #fde2e7;
+  --sky: #0ea5e9;
+  --sky-soft: #d8f1fd;
+
+  --ring: #5b54e6;
+
+  --radius: 0.875rem;
+
+  --shadow-sm: 0 1px 2px 0 rgb(17 19 28 / 0.05);
+  --shadow: 0 4px 16px -4px rgb(17 19 28 / 0.08), 0 2px 6px -2px rgb(17 19 28 / 0.05);
+  --shadow-lg: 0 18px 40px -12px rgb(17 19 28 / 0.16);
+}
+
+.dark {
+  --background: #0a0b12;
+  --surface: #14161f;
+  --surface-2: #1b1e2a;
+  --foreground: #eef0f7;
+  --muted: #a3a9bd;
+  --muted-foreground: #8389a0;
+  --border: #262a3a;
+  --input: #222636;
+
+  --primary: #7b74ff;
+  --primary-hover: #8f89ff;
+  --primary-foreground: #0a0b12;
+  --primary-soft: #1e1d3d;
+
+  --accent: #2dd4a7;
+  --accent-soft: #112d27;
+
+  --amber: #fbbf24;
+  --amber-soft: #2c2410;
+  --rose: #fb7185;
+  --rose-soft: #2c161d;
+  --sky: #38bdf8;
+  --sky-soft: #0f2433;
+
+  --ring: #7b74ff;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 4px 16px -4px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 18px 40px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.375rem);
+  --radius-2xl: calc(var(--radius) + 0.75rem);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* ── Reusable motion ─────────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(24px, -32px) scale(1.08);
+  }
+  66% {
+    transform: translate(-18px, 18px) scale(0.94);
+  }
+}
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+.animate-pop {
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.animate-blob {
+  animation: blob 16s ease-in-out infinite;
+}
+
+/* Utility classes layered on top of Tailwind */
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+  }
+  .gradient-text {
+    background: linear-gradient(120deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 75%);
+  }
+}
